@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123D30">
+  <title>Sign Up | Rally Sports Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <rally-header class="site-header" role="banner"></rally-header>
+
+  <main class="form-page">
+    <section class="form-visual">
+      <a class="brand brand-inverse" href="index.html">
+        <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
+        <span>rally<span class="brand-period">.</span><small>SPORTS CLUB</small></span>
+      </a>
+
+      <div class="form-visual-copy">
+        <span class="visual-pill"><i class="bi bi-stars" aria-hidden="true"></i> MAKE YOUR MOVE</span>
+        <h1>Good people.<br><span>Great games.</span></h1>
+        <p>Find your team, train with dedicated coaches, and make space for more movement every week.</p>
+        <div class="visual-highlights">
+          <span><i class="bi bi-trophy-fill" aria-hidden="true"></i> 12+ Sports</span>
+          <span><i class="bi bi-people-fill" aria-hidden="true"></i> 18 Coaches</span>
+          <span><i class="bi bi-calendar-check-fill" aria-hidden="true"></i> All Levels</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <form class="account-form" data-account-form>
+        <div class="form-top-bar">
+          <a class="text-link back-pill" href="index.html"><i class="bi bi-arrow-left"></i> Back home</a>
+          <span class="form-step-badge">NEW MEMBER</span>
+        </div>
+
+        <h2>Join the club</h2>
+        <p>Create your member enquiry in under a minute.</p>
+
+        <div class="form-feedback" role="status" aria-live="polite"></div>
+
+        <label>
+          Full name
+          <input name="name" autocomplete="name" placeholder="e.g. Aarav Sharma" required>
+        </label>
+
+        <div class="form-row">
+          <label>
+            Email address
+            <input type="email" name="email" autocomplete="email" placeholder="aarav.sharma@gmail.com" required>
+          </label>
+          <label>
+            Phone number
+            <input type="tel" name="phone" autocomplete="tel" placeholder="+91 98765 43210" required>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Date of birth
+            <input type="date" name="birthdate" required>
+          </label>
+          <label>
+            Gender
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option>Woman</option>
+              <option>Man</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Preferred sport
+            <select name="sport" required>
+              <option value="">Choose a sport</option>
+              <option>Cricket</option>
+              <option>Football</option>
+              <option>Basketball</option>
+              <option>Badminton</option>
+              <option>Tennis</option>
+              <option>Swimming</option>
+              <option>Gym &amp; Fitness</option>
+            </select>
+          </label>
+          <label>
+            Membership plan
+            <select name="plan" required>
+              <option value="">Choose a plan</option>
+              <option>Basic</option>
+              <option>Premium</option>
+              <option>Annual</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Password
+            <span class="password-field">
+              <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="Min. 8 characters" required>
+              <button class="password-toggle" type="button">Show</button>
+            </span>
+          </label>
+          <label>
+            Confirm password
+            <span class="password-field">
+              <input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="Re-enter password" required>
+              <button class="password-toggle" type="button">Show</button>
+            </span>
+          </label>
+        </div>
+
+        <button class="btn btn-submit w-100" type="submit">
+          Submit membership enquiry <i class="bi bi-arrow-right"></i>
+        </button>
+
+        <div class="form-footer-links">
+          <span>Already a member? <a href="login.html">Log in</a></span>
+        </div>
+        <small class="form-note">Club member verification and pass activation are completed at the Indiranagar front desk.</small>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const plan = new URLSearchParams(location.search).get('plan');
+    if (plan) document.querySelector('[name="plan"]').value = plan;
+  </script>
+  <script type="module" src="./js/bg-animation.js"></script>
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/site-header.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123D30">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Rally Sports Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .not-found { min-height: 78vh; display:grid; place-items:center; padding:3rem 1rem; text-align:center; }
+    .not-found-inner { max-width:38rem; }
+    .not-found-code { color:#e87935; font:800 clamp(5rem,18vw,10rem)/.9 Manrope,sans-serif; letter-spacing:-.08em; }
+    .not-found h1 { margin:1.5rem 0 .75rem; }
+    .not-found p { margin:0 auto 1.75rem; max-width:30rem; }
+    .not-found-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; }
+    .not-found-actions .btn { min-height:44px; }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <div class="not-found-inner">
+      <div class="not-found-code" aria-hidden="true">404</div>
+      <h1>Looks like this page wandered off.</h1>
+      <p>The address may have changed, or the page may not exist. Let’s get you back to the club.</p>
+      <div class="not-found-actions">
+        <a class="btn btn-orange" href="/">Back to home <i class="bi bi-house"></i></a>
+        <button class="btn btn-blue" type="button" onclick="if (history.length > 1) history.back(); else location.href='/'">Go back <i class="bi bi-arrow-left"></i></button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

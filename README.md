@@ -1,18 +1,28 @@
 # Rally Sports Club
 
-A responsive, customer-facing sports club website built with HTML5, CSS3, Bootstrap 5, Bootstrap Icons, and vanilla JavaScript. This repository is the frontend prototype; it is separate from the planned Django and MySQL backend.
+A responsive sports club website built with the project's existing HTML, CSS, JavaScript, Bootstrap styles, and Vite setup.
 
 ## Run locally
 
-Open `index.html` in a browser. Bootstrap, Bootstrap Icons, Google Fonts, and the sports photographs load from external services, so an internet connection is needed for the full visual design.
+Requires Node.js and npm.
 
-## Current stage
+```bash
+npm install
+npm run dev
+```
 
-The homepage and shared visual design system are the current focus. The public website roadmap includes About, sports listing and details, coaches, programs, schedule, facilities, membership, events, contact, login, registration, and member profile pages. No admin, coach, member, or analytics dashboards are part of this project.
+Build and preview the static site with `npm run build` and `npm run preview`.
 
-## Folders
+## Pages
 
-- `css/style.css` — shared colors, typography, components, homepage layout, and responsive rules
-- `js/main.js` — homepage navigation and anchor interactions
-- `data/` — placeholder data files for future frontend features
-- `images/` — local image assets
+- `index.html` — club home, sports, programs, facilities, events, coaches, achievements, and contact links
+- `membership.html` — Basic, Premium, and Annual plans
+- `login.html` — login interface preview
+- `signup.html` — membership enquiry form
+- `about.html` — club mission, achievements, and coaches
+- `events.html` — event listings and registration enquiry links
+- `contact.html` — club contact details and enquiry form
+
+Membership prices and plan features can be edited in `membership.html`. The signup form validates inputs and opens an email draft; it does not create an account or store credentials. Login is a frontend preview. Secure authentication, member records, payments, and official event registration need a backend service.
+
+The site uses Google Fonts, Bootstrap Icons, and sports photography from Pexels. Those assets load from external services.
