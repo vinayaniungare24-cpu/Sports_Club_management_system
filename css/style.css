@@ -713,19 +713,27 @@ main section[id] { scroll-margin-top: 88px; }
   border-radius:24px;
   border:1px solid rgba(255,255,255,.22);
   box-shadow:0 24px 56px rgba(18,61,48,.22);
-  background:
-    linear-gradient(180deg,rgba(10,32,25,.56) 0%,rgba(10,32,25,.14) 42%,rgba(10,32,25,.86) 100%),
-    url('../images/auth-club-visual.jpg') center/cover no-repeat;
+  background:#123D30;
 }
-.form-visual .brand-inverse,
+.form-visual-image {
+  position:absolute;
+  z-index:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:52% center;
+}
+.form-visual > .brand-inverse,
 .form-visual .brand-inverse:hover { color:#fff; }
+.form-visual > .brand-inverse { position:relative; z-index:2; }
 .form-visual .brand-inverse .brand-mark {
   background:linear-gradient(135deg,#358D6E,#1F614A);
   box-shadow:0 8px 20px rgba(0,0,0,.28);
 }
 .form-visual .brand-inverse .brand-period { color:#89E8BE; }
 .form-visual .brand-inverse small { color:rgba(255,255,255,.78); }
-.form-visual-copy { position:relative; z-index:1; }
+.form-visual-copy { position:relative; z-index:2; }
 .visual-pill {
   display:inline-flex;
   align-items:center;

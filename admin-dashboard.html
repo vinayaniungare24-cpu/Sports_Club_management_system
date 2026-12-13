@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123D30">
+  <meta name="description" content="Rally Sports Club demo administration dashboard.">
+  <title>Admin Dashboard | Rally Sports Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#admin-main">Skip to dashboard</a>
+  <rally-header class="site-header" role="banner"></rally-header>
+  <main id="admin-main" class="admin-main">
+    <div class="container admin-container">
+      <div id="dashboard-disabled" class="admin-disabled" hidden>
+        <span class="eyebrow">DEMO MODE IS OFF</span>
+        <h1>Dashboard data is unavailable.</h1>
+        <p>Set <code>VITE_ENABLE_SEED_DATA=true</code> in your local environment and restart Vite, or connect a backend API.</p>
+        <a class="btn btn-blue" href="login.html">Back to demo login</a>
+      </div>
+
+      <div id="dashboard-content" hidden>
+        <div class="admin-heading">
+          <div><span class="eyebrow">RALLY CLUBHOUSE · ADMIN</span><h1>Good day, Admin.</h1><p>Here’s what’s happening at your club.</p></div>
+          <div class="admin-heading-actions"><span class="demo-badge"><i class="bi bi-database-check"></i> Demo data · saved in this browser</span><button class="btn btn-outline-admin" id="reset-demo-button" type="button"><i class="bi bi-arrow-counterclockwise"></i> Reset demo</button><button class="btn btn-outline-admin" id="logout-button" type="button"><i class="bi bi-box-arrow-right"></i> Log out</button></div>
+        </div>
+
+        <nav class="admin-section-nav" aria-label="Dashboard sections">
+          <a href="#members-section"><i class="bi bi-people"></i> Members</a><a href="#registrations-section"><i class="bi bi-person-plus"></i> Registrations</a><a href="#memberships-section"><i class="bi bi-card-checklist"></i> Memberships</a><a href="#sports-section"><i class="bi bi-bar-chart"></i> Sports</a><a href="#events-section"><i class="bi bi-calendar-event"></i> Events &amp; schedule</a><a href="#payments-section"><i class="bi bi-receipt"></i> Payments</a><a href="#attendance-section"><i class="bi bi-person-check"></i> Attendance</a>
+        </nav>
+
+        <div class="admin-stats" id="stat-cards" aria-live="polite"></div>
+
+        <section class="admin-panel recent-registrations" id="registrations-section"><div class="admin-panel-heading"><div><span class="eyebrow">NEW TO THE CLUB</span><h2>Recent registrations</h2></div><span class="panel-icon"><i class="bi bi-person-plus"></i></span></div><div id="recent-members" class="admin-list"></div></section>
+
+        <div class="admin-content-grid">
+          <section class="admin-panel member-panel" id="members-section">
+            <div class="admin-panel-heading"><div><span class="eyebrow">PEOPLE</span><h2>Members</h2></div><button class="btn btn-orange" id="add-member-button" type="button"><i class="bi bi-plus-lg"></i> Add member</button></div>
+            <div class="member-toolbar"><label class="admin-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search members</span><input id="member-search" type="search" placeholder="Search name, email, or ID"></label><label class="filter-label"><span class="visually-hidden">Filter by status</span><select id="member-status"><option value="all">All statuses</option><option>Active</option><option>Pending</option><option>Inactive</option></select></label></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Member</th><th>Sport</th><th>Plan</th><th>Status</th><th>Joined</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="members-table"></tbody></table></div>
+            <p class="table-caption" id="member-count"></p>
+          </section>
+
+          <section class="admin-panel chart-panel" id="sports-section"><div class="admin-panel-heading"><div><span class="eyebrow">CLUB ENGAGEMENT</span><h2>Sports activity</h2></div><span class="panel-icon"><i class="bi bi-bar-chart-line"></i></span></div><div id="sports-chart" class="sports-chart" role="img" aria-label="Members by sport"></div></section>
+
+          <section class="admin-panel" id="memberships-section"><div class="admin-panel-heading"><div><span class="eyebrow">MEMBERSHIP MIX</span><h2>Plans overview</h2></div><span class="panel-icon"><i class="bi bi-card-checklist"></i></span></div><div id="plan-overview" class="plan-overview"></div></section>
+
+          <section class="admin-panel events-panel" id="events-section"><div class="admin-panel-heading"><div><span class="eyebrow">ON THE CALENDAR</span><h2>Upcoming events</h2></div><span class="panel-icon"><i class="bi bi-calendar-event"></i></span></div><div id="events-list" class="admin-list"></div><h3 class="subpanel-title">Training schedule</h3><div id="schedule-list" class="schedule-list"></div></section>
+
+          <section class="admin-panel payments-panel" id="payments-section"><div class="admin-panel-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>Payment history</h2></div><span class="panel-icon"><i class="bi bi-receipt"></i></span></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Member</th><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody id="payments-table"></tbody></table></div></section>
+
+          <section class="admin-panel attendance-panel" id="attendance-section"><div class="admin-panel-heading"><div><span class="eyebrow">TODAY AT THE CLUB</span><h2>Attendance</h2></div><span class="panel-icon"><i class="bi bi-person-check"></i></span></div><div id="attendance-list" class="attendance-list"></div></section>
+        </div>
+        <p class="admin-disclaimer"><i class="bi bi-info-circle"></i> Demo only. All records are fictional and stay in this browser. Do not enter real personal or payment information.</p>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="member-dialog" class="member-dialog">
+    <form id="member-form" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">MEMBER RECORD</span><h2 id="member-dialog-title">Add a member</h2></div><button class="dialog-close" type="button" id="close-dialog" aria-label="Close">&times;</button></div>
+      <input type="hidden" name="id">
+      <label>Full name<input name="name" required maxlength="70" autocomplete="name"></label>
+      <label>Email address<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <div class="dialog-fields"><label>Phone<input name="phone" type="tel" maxlength="24"></label><label>Sport<select name="sport" required></select></label></div>
+      <div class="dialog-fields"><label>Plan<select name="plan" required><option>Basic</option><option>Premium</option><option>Annual</option></select></label><label>Status<select name="status" required><option>Active</option><option>Pending</option><option>Inactive</option></select></label></div>
+      <div class="dialog-actions"><button class="btn btn-outline-admin" type="button" id="cancel-dialog">Cancel</button><button class="btn btn-orange" type="submit">Save member</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="./js/bg-animation.js"></script>
+  <script type="module" src="./js/site-header.js"></script>
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/admin-dashboard.js"></script>
+</body>
+</html>

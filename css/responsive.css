@@ -832,6 +832,22 @@ main.form-page {
   object-fit: cover;
   transition: transform .7s cubic-bezier(.2,.7,.2,1);
 }
+.facility-photo.facility-slider .facility-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.015);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.facility-photo.facility-slider .facility-slide.is-active {
+  z-index: 0;
+  opacity: 1;
+  transform: scale(1);
+}
+.facility-photo.facility-slider:hover .facility-slide.is-active { transform: scale(1.035); }
+.facility-photo.facility-slider .photo-caption { z-index: 2; }
 .facility-photo:hover img { transform: scale(1.045); }
 .facility-photo::after {
   position: absolute;
@@ -895,7 +911,8 @@ main.form-page {
   .facilities-section .facility-list li i,
   .facilities-section .btn-blue,
   .facilities-section .btn-blue i,
-  .facility-photo img { transition: none; }
+  .facility-photo img,
+  .facility-photo.facility-slider .facility-slide { transition: none; }
 }
 
 /* Elevated frosted testimonial card and grounded mint-glass footer. */
@@ -1154,6 +1171,137 @@ main.form-page {
     margin-top: 6px;
     min-height: 36px;
     padding: 0 14px;
+  }
+}
+
+/* Tighter vertical rhythm between the homepage content sections. */
+.section-pad,
+.testimonial-section {
+  padding-block: clamp(30px, 3.2vw, 42px);
+}
+@media (max-width: 991.98px) {
+  .section-pad,
+  .testimonial-section { padding-block: 34px; }
+}
+@media (max-width: 767.98px) {
+  .section-pad,
+  .testimonial-section { padding-block: 28px; }
+}
+@media (max-width: 575.98px) {
+  .section-pad,
+  .testimonial-section { padding-block: 24px; }
+}
+
+/* Seamless, scoped coach-card marquee. Each group includes the same trailing
+   spacing, so moving the track by half its width lands on the duplicate. */
+.coaches-section .coach-marquee {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.coaches-section .coach-track {
+  display: flex;
+  width: max-content;
+  animation: rally-coach-scroll 42s linear infinite;
+  will-change: transform;
+}
+.coaches-section .coach-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 24px;
+  padding-right: 24px;
+}
+.coaches-section .coach-slide {
+  flex: 0 0 clamp(230px, 23vw, 310px);
+  min-width: 0;
+}
+.coaches-section .coach-card { width: 100%; }
+@keyframes rally-coach-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 991.98px) {
+  .coaches-section .coach-slide { flex-basis: clamp(230px, 32vw, 300px); }
+}
+@media (max-width: 575.98px) {
+  .coaches-section .coach-slide { flex-basis: min(72vw, 280px); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .coaches-section .coach-marquee:has(.coach-card:hover) .coach-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coaches-section .coach-track { animation: none; }
+  .coaches-section .coach-marquee { overflow-x: auto; }
+  .coaches-section .coach-group[aria-hidden="true"] { display: none; }
+}
+
+/* Homepage hero media and compact spacing before the sports section. */
+.intro-section.section-pad { padding-top: 24px; }
+.hero-section .hero-image { z-index: 0; }
+.hero-section .hero-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.hero-section .hero-video.is-playing { opacity: 1; }
+.hero-section .hero-overlay { z-index: 1; }
+.hero-copy h1 { animation: none; }
+.hero-copy h1 .hero-title-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  opacity: 0;
+  animation: rally-hero-line-in .8s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.hero-copy h1 .hero-title-line:not(.hero-gradient-text) { color: #FFFFFF; }
+.hero-copy h1 .hero-title-line:nth-child(1) { animation-delay: .12s; }
+.hero-copy h1 .hero-title-line:nth-child(2) { animation-delay: .24s; }
+.hero-copy h1 .hero-title-line:nth-child(3) { animation-delay: .36s; }
+@keyframes rally-hero-line-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-actions .btn { transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease; }
+.hero-actions .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(7, 35, 25, .24); }
+.hero-actions .hero-link { transition: transform .22s ease, color .22s ease; }
+.hero-actions .hero-link:hover { transform: translateY(-2px); }
+.hero-bottom a i.bi-arrow-down { animation: rally-scroll-nudge 1.6s ease-in-out infinite; }
+@keyframes rally-scroll-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@media (max-width: 991.98px) {
+  .intro-section.section-pad { padding-top: 20px; }
+  .hero-section .hero-video { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .hero-video { display:none; }
+  .hero-copy h1 .hero-title-line { opacity:1; transform:none; animation:none; }
+  .hero-actions .btn,.hero-actions .hero-link { transition:none; }
+  .hero-bottom a i.bi-arrow-down { animation:none; }
+}
+
+/* Keep the Signup image unobstructed and framed as a portrait visual. */
+.signup-form-visual { background:#123D30; }
+.signup-form-visual .form-visual-image {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+@media (max-width: 991.98px) {
+  .signup-form-visual {
+    min-height:0;
+    aspect-ratio:2 / 3;
   }
 }
 

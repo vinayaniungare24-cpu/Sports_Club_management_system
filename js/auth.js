@@ -1,6 +1,7 @@
 // Frontend form behavior only. No credentials are stored or transmitted.
 import { API_ENDPOINTS, SEED_DATA_ENABLED } from '../config/api.js';
 import { ApiError, request } from '../services/api-client.js';
+import { signInDemoAdmin } from '../services/demo-auth.js';
 
 (() => {
   document.querySelectorAll('.password-toggle').forEach((button) => {
@@ -18,6 +19,16 @@ import { ApiError, request } from '../services/api-client.js';
       event.preventDefault();
       const feedback = form.querySelector('.form-feedback');
       const data = new FormData(form);
+      if (form.hasAttribute('data-demo-login')) {
+        const result = signInDemoAdmin(String(data.get('username') || '').trim(), String(data.get('password') || ''));
+        if (!result.ok) {
+          feedback.textContent = result.message;
+          feedback.classList.add('show');
+          return;
+        }
+        window.location.assign('admin-dashboard.html');
+        return;
+      }
       if (data.has('confirmPassword') && data.get('password') !== data.get('confirmPassword')) {
         feedback.textContent = 'Your passwords do not match. Please check and try again.';
         feedback.classList.add('show');

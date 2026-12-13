@@ -10,6 +10,7 @@ export default defineConfig({
         home: page('./index.html'),
         membership: page('./membership.html'),
         login: page('./login.html'),
+        adminDashboard: page('./admin-dashboard.html'),
         signup: page('./signup.html'),
         about: page('./about.html'),
         events: page('./events.html'),

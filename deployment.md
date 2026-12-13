@@ -2,7 +2,7 @@
 
 ## 1. Project overview
 
-Rally is a static, multi page sports club website. It currently provides public club information, membership plans, event listings, a contact form, and login/signup interface previews. There is no deployed API, database, payment integration, or identity provider. Form submissions and account creation are therefore not real club transactions.
+Rally is a static, multi page sports club website. It provides public club information, membership plans, event listings, a contact form, a public demo administrator login, and a local demo dashboard. There is no deployed API, database, payment integration, or identity provider. Demo records and edits stay in the current browser and are not real club transactions.
 
 ## 2. Technology stack and detected versions
 
@@ -20,7 +20,8 @@ Install Node.js and npm, then use the project root in a terminal. Keep `package-
 
 ```text
 index.html, about.html, membership.html, events.html, contact.html
-login.html, signup.html, 404.html       public pages and Vercel not-found page
+login.html, signup.html, admin-dashboard.html, 404.html
+                                        public pages, demo dashboard, not-found page
 css/                                    shared styles and responsive rules
 js/                                     page interactions and shared navigation
 config/api.js                           public API and seed configuration
@@ -31,7 +32,7 @@ vite.config.js                          Vite multi-page build inputs
 package.json, package-lock.json         npm scripts and locked dependencies
 ```
 
-The repository also contains `src/` React files and some unused service/data placeholders. Vite's configured production entry points are the seven root HTML pages; the React files are currently not part of the site build.
+The repository also contains `src/` React files. Vite's configured production entry points are the eight root HTML pages; the React files are currently not part of the site build.
 
 ## 5. Installation and local development
 
@@ -41,7 +42,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open the local URL printed by Vite. `.env.local` values are read when Vite starts; restart the dev server after changing them.
+Open the local URL printed by Vite. Visit `/login.html` and use username `admin`, password `password`; success opens `/admin-dashboard.html`. `.env.local` values are read when Vite starts; restart the dev server after changing them.
 
 ## 6. Environment variables
 
@@ -53,19 +54,19 @@ Copy `.env.example` to `.env.local` for local work. Only public browser configur
 | `VITE_API_TIMEOUT_MS` | API request timeout in milliseconds | `10000` |
 | `VITE_ENABLE_SEED_DATA` | Enable the local preview mode | `true` or `false` |
 
-Keep `.env`, `.env.local`, and deployment secrets out of Git. `.env.example` is safe to commit because its API URL is blank and it contains no credentials.
+Keep `.env`, `.env.local`, and real deployment secrets out of Git. `.env.example` contains a public demo username/password hint only; these values are not secrets, are not used as production credentials, and must never be replaced by real administrator credentials. Vite exposes only the `VITE_*` values to browser code.
 
 ## 7. Seed data mode
 
-Set `VITE_ENABLE_SEED_DATA=true` to enable local preview behavior. Event interest is saved in this browser's local storage. Contact and signup forms explain that preview submissions are not sent or stored. The centralized seed collection file currently contains empty arrays; no fabricated member or database records are provided.
+Set `VITE_ENABLE_SEED_DATA=true` to enable the local dashboard, public demo login, sample records, and browser persistence. Demo members can be searched, filtered, added, edited, and removed; attendance can be updated. Use **Reset demo** to restore the initial sample data. Data is stored in this browser's local storage and can be cleared by the user.
 
-Set `VITE_ENABLE_SEED_DATA=false` to use the configured backend. With no API URL, requests return a visible configuration error. Empty backend collections remain empty. To preview approved data, add it to `data/seed-data.js`; UI pages still contain editorial static club content and need migration to the data service before their collections are backend-driven.
+Set `VITE_ENABLE_SEED_DATA=false` to disable the demo login and sample dashboard data. The dashboard then shows a setup message. A future backend must implement authentication and the dashboard's CRUD APIs before this screen can be used for production administration; configuring only the API base URL does not convert this demo dashboard into a backend client.
 
 ## 8. Backend integration
 
 `config/api.js` centralizes base URL, timeout, mode, and endpoints. `services/api-client.js` provides JSON and multipart requests, bearer-header support for a token supplied at call time, timeout behavior, and normalized errors. It does not persist tokens. `services/club-service.js` provides a shared collection response shape.
 
-The backend must implement the endpoint paths in `API_ENDPOINTS`, configure CORS for the deployed site origin, validate all submitted fields server-side, and handle authentication securely. Signup currently posts the form to `/members/enquiries`; do not treat it as account creation unless the backend explicitly implements that contract. Login is intentionally disabled pending an identity provider. No backend is included, so live integrations cannot be verified here.
+The backend must implement the endpoint paths in `API_ENDPOINTS`, configure CORS for the deployed site origin, validate all submitted fields server-side, and handle authentication securely. Signup currently posts the form to `/members/enquiries`; do not treat it as account creation unless the backend explicitly implements that contract. The demo dashboard's local store is not a backend database. No backend is included, so live integrations cannot be verified here.
 
 ## 9. Production build and Vercel setup
 
@@ -83,7 +84,8 @@ The build output is `dist`. Vercel's Vite detection uses `npm run build` and `di
 2. Import the GitHub repository in Vercel and select the Rally project root.
 3. Confirm framework preset **Vite**, build command `npm run build`, output directory `dist`, and install command `npm ci` (or leave install detection enabled).
 4. Add `VITE_API_BASE_URL`, `VITE_API_TIMEOUT_MS`, and `VITE_ENABLE_SEED_DATA` under Project Settings → Environment Variables for the intended environments. Set the API URL only after a backend is available. Rebuild after changing variables.
-5. Deploy. Use the generated Vercel URL to open each page directly: `/`, `/about.html`, `/membership.html`, `/events.html`, `/contact.html`, `/login.html`, and `/signup.html`. Request a nonexistent URL to verify the custom 404.
+5. To make the demo dashboard available on Vercel, set `VITE_ENABLE_SEED_DATA=true` and rebuild. Anyone can use the published demo account, so this setting is for demonstrations only; data is browser-local and does not protect club records.
+6. Deploy. Use the generated Vercel URL to open each page directly: `/`, `/about.html`, `/membership.html`, `/events.html`, `/contact.html`, `/login.html`, `/signup.html`, and `/admin-dashboard.html`. Request a nonexistent URL to verify the custom 404.
 
 ## 10. GitHub and continuous deployment
 
@@ -136,6 +138,7 @@ Deploy the backend separately, define its API contract and CORS origins, then se
 
 - Keep dependencies and the npm lockfile reviewed and current; run `npm audit` before releases.
 - Run `npm ci` and `npm run build` in CI and before production releases.
+- Run `npm test` for demo authentication and local persistence checks.
 - Check direct page loads, contact/signup messaging, event interest behavior, mobile layout, keyboard focus, external asset availability, and the 404 page.
 - Verify Vercel environment variables and API CORS after domain changes.
 - Confirm backend validation, authentication, backups, monitoring, and privacy requirements before collecting real member information.
@@ -145,10 +148,10 @@ Deploy the backend separately, define its API contract and CORS origins, then se
 - Framework: Vite-built static multi-page website; HTML/CSS/JavaScript are active. React dependencies and `src/` are not used by current Vite inputs. No dependency upgrades were made.
 - The installed versions were mutually compatible enough for the production build, which completed successfully. The npm vulnerability audit completed; browser-based responsive/console checks were not completed in this environment.
 - Forms were previously displaying fake receipt/login messages; signup and contact now show preview or API outcomes, and event interest no longer claims a real reservation or reduces sample capacity.
-- Existing static page copy, event listings, image/CDN dependencies, and local RSVP storage remain preview/demo content. There is no backend, persistent member data, working login, or live event registration.
-- There is no automated test or lint script in `package.json`. Vercel deployment is prepared but not performed; GitHub/Vercel account access and an API service are not available from this project audit.
-- Verification performed: `npm run build` succeeded; `npm audit` reported 0 vulnerabilities; `node --check` passed for the edited/new JavaScript modules; Vite preview returned HTTP 200 for the root and all seven public HTML pages plus `404.html`. Vite preview falls back to the home document for unknown paths, so the deployed Vercel 404 response still needs a deployment check. No browser automation was available.
+- Existing static page copy, event listings, image/CDN dependencies, and local RSVP storage remain preview/demo content. The new admin demo stores fictional records in browser local storage only; there is no shared member database, production authentication, or live event registration.
+- `npm test` covers demo login validation/session logout, seed data presence/persistence/reset, and seed-off behavior. Browser automation was not available for visual or interaction testing.
+- Verification performed: production build succeeded; `npm test` passed all three tests; `npm audit` reported 0 vulnerabilities. Vercel deployment and its actual 404 status still need verification after deployment.
 
 ### Deployment readiness assessment
 
-The static site is buildable and configured for Vercel, but the complete acceptance criteria are **not yet met**. In particular, the visible sports, coach, event, and plan content is still embedded in HTML and does not switch to/from the backend with the seed toggle; authentication is not implemented; responsive visual inspection and Vercel's actual 404 status have not been verified. Treat this as a deployable preview, not a production membership or event-registration system.
+The static site is buildable and configured for Vercel. The admin login/dashboard are a public client-side demo; they are not suitable for protecting real administrator functions or personal information. Real authentication, backend persistence, and production CRUD APIs are still needed for club operations. Treat this as a deployable demo, not a production membership or payment system.

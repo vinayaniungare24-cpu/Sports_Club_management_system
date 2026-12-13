@@ -1,13 +1,15 @@
-const statsGrid = document.querySelector('.about-section .achievement-grid');
+const statsGrids = document.querySelectorAll('.about-section .achievement-grid');
 
-if (statsGrid) {
+statsGrids.forEach((statsGrid) => {
   const counters = [...statsGrid.querySelectorAll('[data-stat-count]')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const formatValue = (number, counter) => {
     const value = counter.dataset.format === 'compact'
       ? (number < 1000 ? String(number) : `${(number / 1000).toFixed(1)}k`)
-      : String(number);
+      : counter.dataset.format === 'locale'
+        ? number.toLocaleString('en-IN')
+        : String(number);
     return `${value}${counter.dataset.suffix || ''}`;
   };
 
@@ -41,4 +43,4 @@ if (statsGrid) {
   } else {
     counters.forEach(animateCounter);
   }
-}
+});
